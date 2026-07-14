@@ -1,0 +1,31 @@
+/* ===== 应用布局 ===== */
+.app-layout {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== 内容区 ===== */
+.app-content {
+  position: fixed;
+  top: var(--topnav-height);
+  left: var(--sidebar-width);
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-content.content-expanded {
+  left: 64px;
+}
+
+.content-inner {
+  padding: 24px;
+  min-height: 100%;
+  animation: fadeIn 0.4s ease;
+}

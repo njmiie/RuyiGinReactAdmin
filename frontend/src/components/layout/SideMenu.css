@@ -1,0 +1,122 @@
+/* ===== 左侧菜单栏 ===== */
+.sidemenu {
+  position: fixed;
+  top: var(--topnav-height);
+  left: 0;
+  bottom: 0;
+  z-index: 90;
+  width: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px;
+  background: rgba(10, 14, 26, 0.75);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-right: 1px solid var(--glass-border);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.sidemenu.collapsed {
+  width: 64px;
+  padding: 16px 8px;
+}
+
+.sidemenu-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidemenu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition-base);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidemenu.collapsed .sidemenu-item {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidemenu-item:hover {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+}
+
+.sidemenu-item.active {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.12),
+    rgba(6, 182, 212, 0.08)
+  );
+  color: var(--color-primary-light);
+  border: 1px solid var(--glass-border);
+}
+
+.sidemenu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.sidemenu-label {
+  font-weight: 500;
+}
+
+.sidemenu-indicator {
+  position: absolute;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+}
+
+.sidemenu-footer {
+  padding: 16px 12px 8px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.sidemenu-footer-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+  animation: glow 2s ease-in-out infinite;
+}
+
+.footer-version {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
