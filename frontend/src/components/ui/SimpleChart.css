@@ -1,6 +1,10 @@
 /* ===== 简易柱状图 ===== */
 .simple-chart {
   padding: 24px;
+}
+
+/* 独立使用时有完整玻璃态 */
+.simple-chart:not(.panel > .simple-chart) {
   border-radius: var(--radius-lg);
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur));
@@ -9,7 +13,7 @@
   transition: var(--transition-base);
 }
 
-.simple-chart:hover {
+.simple-chart:not(.panel > .simple-chart):hover {
   border-color: var(--glass-border-hover);
   box-shadow: var(--shadow-glass);
 }

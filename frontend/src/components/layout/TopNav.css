@@ -1,4 +1,4 @@
-/* ===== 顶部导航栏 ===== */
+/* ===== 顶部导航栏 - 现代玻璃态 ===== */
 .topnav {
   position: fixed;
   top: 0;
@@ -10,11 +10,29 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-  background: rgba(10, 14, 26, 0.85);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
+  background: rgba(10, 14, 26, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--glass-border);
-  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.2);
+}
+
+.topnav::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-primary-light),
+    var(--color-accent-light),
+    var(--color-primary-light),
+    transparent
+  );
+  opacity: 0.3;
+  pointer-events: none;
 }
 
 .topnav-left {
@@ -35,12 +53,13 @@
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: all 0.25s ease;
 }
 
 .topnav-toggle:hover {
   background: var(--glass-bg);
   color: var(--text-primary);
+  transform: scale(1.05);
 }
 
 .topnav-brand {
@@ -52,14 +71,15 @@
 .topnav-logo {
   font-size: 24px;
   line-height: 1;
+  animation: float 4s ease-in-out infinite;
 }
 
 .topnav-title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--text-primary);
   letter-spacing: 0.5px;
-  background: linear-gradient(135deg, var(--color-accent-light), var(--color-primary-light));
+  background: linear-gradient(135deg, #22d3ee, #60a5fa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -84,19 +104,20 @@
   left: 12px;
   color: var(--text-muted);
   pointer-events: none;
+  transition: color 0.3s ease;
 }
 
 .search-input {
   width: 100%;
-  height: 36px;
-  padding: 0 80px 0 36px;
+  height: 38px;
+  padding: 0 80px 0 38px;
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  background: var(--glass-bg);
+  border-radius: 10px;
+  background: rgba(17, 30, 51, 0.5);
   color: var(--text-primary);
   font-size: 13px;
   outline: none;
-  transition: var(--transition-base);
+  transition: all 0.3s ease;
 }
 
 .search-input::placeholder {
@@ -105,15 +126,23 @@
 
 .search-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  background: rgba(17, 30, 51, 0.7);
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.12),
+    0 0 20px rgba(59, 130, 246, 0.06);
+}
+
+.search-input:focus ~ .search-icon {
+  color: var(--color-primary-light);
 }
 
 .search-kbd {
   position: absolute;
   right: 8px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: rgba(59, 130, 246, 0.15);
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.2);
   color: var(--text-muted);
   font-size: 11px;
   font-family: inherit;
@@ -123,7 +152,7 @@
 .topnav-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 220px;
   justify-content: flex-end;
 }
@@ -140,38 +169,40 @@
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: all 0.25s ease;
 }
 
 .topnav-action:hover {
   background: var(--glass-bg);
   color: var(--text-primary);
+  transform: translateY(-1px);
 }
 
 .topnav-badge {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 8px;
-  background: #ef4444;
+  top: 3px;
+  right: 3px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #ef4444, #f87171);
   color: #fff;
   font-size: 10px;
-  font-weight: 600;
-  line-height: 16px;
+  font-weight: 700;
+  line-height: 17px;
   text-align: center;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
 }
 
 .topnav-user {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 8px 4px 4px;
-  border-radius: var(--radius-sm);
+  padding: 5px 10px 5px 5px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: all 0.25s ease;
 }
 
 .topnav-user:hover {
@@ -182,16 +213,18 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
   color: #fff;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
 }
 
 .user-name {
   font-size: 13px;
   color: var(--text-secondary);
+  font-weight: 500;
 }

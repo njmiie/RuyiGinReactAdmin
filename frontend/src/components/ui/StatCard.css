@@ -1,91 +1,137 @@
-/* ===== 统计卡片 - 玻璃拟态 ===== */
+/* ===== 统计卡片 - 现代玻璃拟态 V2 ===== */
 .stat-card {
-  animation: slideInUp 0.5s ease both;
+  animation: cardSlideUp 0.5s ease both;
+  height: 100%;
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .stat-card-glass {
   position: relative;
-  padding: 24px;
+  padding: 22px;
   border-radius: var(--radius-lg);
-  background: var(--glass-bg);
+  background: linear-gradient(
+    135deg,
+    rgba(17, 30, 51, 0.7),
+    rgba(17, 30, 51, 0.5)
+  );
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   overflow: hidden;
-  transition: var(--transition-base);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
 }
 
 .stat-card-glass:hover {
-  background: var(--glass-bg-hover);
+  background: linear-gradient(
+    135deg,
+    rgba(30, 50, 80, 0.75),
+    rgba(20, 40, 65, 0.6)
+  );
   border-color: var(--glass-border-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glass);
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(59, 130, 246, 0.05) inset;
+}
+
+.stat-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+
+.stat-card-glass:hover .stat-ambient-glow {
+  opacity: 1;
 }
 
 .stat-card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
 }
 
 .stat-icon-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-md);
 }
 
 .stat-trend {
   display: flex;
   align-items: center;
-  gap: 2px;
-  font-size: 13px;
+  gap: 3px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .stat-card-body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
 }
 
 .stat-value {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.5px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  transition: color 0.3s ease;
 }
 
 .stat-title {
   font-size: 13px;
   color: var(--text-muted);
+  font-weight: 500;
 }
 
 .stat-card-footer {
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-trend-label {
+  font-size: 11px;
   color: var(--text-muted);
   opacity: 0.7;
 }
 
-.stat-glow {
-  position: absolute;
-  top: -50%;
-  right: -30%;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
+.stat-mini-bar {
+  width: 40px;
+  height: 3px;
+  border-radius: 3px;
+  opacity: 0.3;
+  overflow: hidden;
 }
 
-.stat-card-glass:hover .stat-glow {
-  opacity: 1;
+.stat-mini-bar-inner {
+  height: 100%;
+  border-radius: 3px;
+  background: currentColor;
 }

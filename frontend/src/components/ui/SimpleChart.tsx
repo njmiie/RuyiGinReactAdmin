@@ -1,4 +1,4 @@
-import { ChartDataPoint } from '../../mock/dashboard';
+import type { ChartDataPoint } from '../../mock/dashboard';
 import './SimpleChart.css';
 
 interface SimpleChartProps {

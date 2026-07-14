@@ -1,4 +1,4 @@
-import { ActivityItem } from '../../mock/dashboard';
+import type { ActivityItem } from '../../mock/dashboard';
 import './ActivityList.css';
 
 interface ActivityListProps {

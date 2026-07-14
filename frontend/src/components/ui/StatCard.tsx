@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import './StatCard.css';
 
 interface StatCardProps {
@@ -45,31 +46,109 @@ function StatIcon({ name, color }: { name: string; color: string }) {
   return icons[name] || icons.users;
 }
 
+/** 数字动画 Hook */
+function useCountUp(target: string, duration = 1200) {
+  const [display, setDisplay] = useState('0');
+
+  useEffect(() => {
+    const num = parseFloat(target.replace(/[^0-9.]/g, ''));
+    if (isNaN(num)) {
+      setDisplay(target);
+      return;
+    }
+
+    const isCurrency = target.startsWith('¥');
+    const isPercent = target.endsWith('%');
+    const prefix = isCurrency ? '¥' : '';
+    const suffix = isPercent ? '%' : '';
+    const startTime = performance.now();
+
+    function tick(now: number) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // easeOutExpo
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+
+      const current = num * eased;
+
+      if (isPercent) {
+        setDisplay(`${prefix}${current.toFixed(1)}${suffix}`);
+      } else if (isCurrency) {
+        setDisplay(`${prefix}${Math.round(current).toLocaleString()}`);
+      } else {
+        // 含逗号的大数保持格式
+        const hasComma = target.includes(',');
+        if (hasComma) {
+          const formatted = Math.round(current).toLocaleString();
+          setDisplay(formatted);
+        } else {
+          setDisplay(`${Math.round(current).toLocaleString()}`);
+        }
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }, [target]);
+
+  return display;
+}
+
 export default function StatCard({ title, value, trend, trendLabel, icon, color, delay = 0 }: StatCardProps) {
   const isPositive = trend >= 0;
+  const animatedValue = useCountUp(value);
 
   return (
     <div className="stat-card" style={{ animationDelay: `${delay}ms` }}>
-      <div className="stat-card-glass" style={{ borderColor: `${color}15` }}>
+      <div className="stat-card-glass" style={{ borderColor: `${color}18` }}>
+        {/* 渐变光晕 */}
+        <div
+          className="stat-ambient-glow"
+          style={{
+            background: `radial-gradient(ellipse at 60% 20%, ${color}12 0%, transparent 60%)`,
+          }}
+        />
+
         <div className="stat-card-header">
           <div className="stat-icon-wrap" style={{ background: `${color}15` }}>
             <StatIcon name={icon} color={color} />
           </div>
-          <span className="stat-trend" style={{ color: isPositive ? '#22c55e' : '#ef4444' }}>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ transform: isPositive ? 'none' : 'rotate(180deg)' }}>
+          <span
+            className="stat-trend"
+            style={{
+              color: isPositive ? '#22c55e' : '#ef4444',
+              background: isPositive ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
+            }}
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              style={{ transform: isPositive ? 'none' : 'rotate(180deg)' }}
+            >
               <path d="M6 2l4 5H2l4-5z" fill="currentColor" />
             </svg>
             {Math.abs(trend)}%
           </span>
         </div>
+
         <div className="stat-card-body">
-          <span className="stat-value">{value}</span>
+          <span className="stat-value" style={{ color }}>
+            {animatedValue}
+          </span>
           <span className="stat-title">{title}</span>
         </div>
+
         <div className="stat-card-footer">
-          <span className="stat-label">{trendLabel}</span>
+          <span className="stat-trend-label">{trendLabel}</span>
+          <div className="stat-mini-bar" style={{ background: color }}>
+            <div className="stat-mini-bar-inner" style={{ width: `${Math.min(Math.abs(trend) * 5, 100)}%` }} />
+          </div>
         </div>
-        <div className="stat-glow" style={{ background: `radial-gradient(circle, ${color}20 0%, transparent 70%)` }} />
       </div>
     </div>
   );

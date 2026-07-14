@@ -1,6 +1,10 @@
 /* ===== 活动列表 ===== */
 .activity-list {
   padding: 24px;
+}
+
+/* 独立使用时有完整玻璃态 */
+.activity-list:not(.panel > .activity-list) {
   border-radius: var(--radius-lg);
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur));
@@ -9,7 +13,7 @@
   transition: var(--transition-base);
 }
 
-.activity-list:hover {
+.activity-list:not(.panel > .activity-list):hover {
   border-color: var(--glass-border-hover);
   box-shadow: var(--shadow-glass);
 }
